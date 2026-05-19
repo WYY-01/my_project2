@@ -3,6 +3,10 @@
 > 一个轻量级的**文档内容智能提取**工具:上传 PDF / Word / Markdown 等文档,通过自然语言提问,系统基于语义检索从你的文档中精准提取答案,并标注每段回答的原文出处。
 >
 > 底层基于 **ChromaDB Metadata Filter** 实现多用户逻辑隔离 —— 单实例向量库、按 `user_id` 元数据过滤,既省内存又能支持任意数量的用户。
+> <img width="3164" height="1736" alt="image" src="https://github.com/user-attachments/assets/2c5a4a11-cf92-407e-92d2-549d73c0b768" />
+
+> <img width="3149" height="1772" alt="image" src="https://github.com/user-attachments/assets/3d8ce095-4e4f-45dd-b205-fb2b11f586da" />
+
 
 ## ✨ 特性
 
