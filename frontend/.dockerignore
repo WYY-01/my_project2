@@ -1,0 +1,23 @@
+node_modules/
+dist/
+dist-ssr/
+.vite/
+coverage/
+
+# 配置 / 秘钥
+.env
+.env.local
+.env.*.local
+
+# 开发噪音
+.git/
+.gitignore
+.idea/
+.vscode/
+*.md
+Dockerfile
+.dockerignore
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*

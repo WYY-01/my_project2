@@ -1,0 +1,65 @@
+# ============================================================
+# ARCHIVE — 一键起服务
+#
+# 用法:
+#   1. cp backend/.env.example backend/.env   # 配置 DEEPSEEK_API_KEY 等
+#   2. docker compose up -d --build
+#
+# 访问:
+#   - Web UI:      http://localhost
+#   - API Docs:    http://localhost:8000/docs
+#   - Health:      http://localhost/api/health
+# ============================================================
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: archive-backend:latest
+    container_name: archive-backend
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env
+    environment:
+      # 容器内路径,覆盖 .env 中可能存在的相对路径
+      DB_URL: sqlite:////app/data/app.db
+      UPLOAD_DIR: /app/data/uploads
+      CHROMA_DIR: /app/data/chroma_db
+      HF_HOME: /app/data/hf_cache
+      # 国内网络可在 .env 里设置 HF_ENDPOINT=https://hf-mirror.com
+    volumes:
+      - archive_data:/app/data
+    ports:
+      - "8000:8000"          # 直接访问 /docs 调试用,生产可移除
+    networks:
+      - archive_net
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 90s
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    image: archive-frontend:latest
+    container_name: archive-frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      backend:
+        condition: service_started
+    networks:
+      - archive_net
+
+networks:
+  archive_net:
+    driver: bridge
+
+volumes:
+  archive_data:
+    driver: local

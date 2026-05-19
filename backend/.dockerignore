@@ -1,0 +1,30 @@
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# 不要把宿主机的 data 烧进镜像 (走 volume)
+data/
+logs/
+
+# 配置 / 秘钥
+.env
+.env.local
+*.db
+*.sqlite*
+
+# 开发噪音
+.git/
+.gitignore
+.idea/
+.vscode/
+*.md
+Dockerfile
+.dockerignore

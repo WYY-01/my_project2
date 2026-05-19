@@ -1,0 +1,90 @@
+/* ============================================================
+   ARCHIVE · 档案馆现代主义主题
+   核心调:  米黄牛皮纸 + 墨黑 + 朱砂红 + 赭石 + 苔藓绿
+   关键字: editorial / archival / swiss modernism
+   ============================================================ */
+
+:root {
+  /* —— 油墨 / 纸张 —— */
+  --ink:        #1a1a17;
+  --ink-soft:   #2c2823;
+  --paper:      #f5f1e8;
+  --paper-deep: #ede5d3;
+  --paper-tint: #faf6ec;
+
+  /* —— 强调色 —— */
+  --vermillion:      #c63d17;   /* 朱砂 · CTA / 高亮 */
+  --vermillion-deep: #a32d0e;
+  --moss:            #5a6b3b;   /* 苔藓 · 成功态 */
+  --ochre:           #c89b3c;   /* 赭石 · 标签条 */
+
+  /* —— 中性灰阶 —— */
+  --ash:       #6b6457;
+  --ash-soft:  #968d7d;
+  --rule:      #2c2823;
+  --rule-soft: #d4ccb8;
+  --rule-faint:#e8e0cc;
+
+  /* —— 字体栈 —— */
+  --font-display: 'Fraunces', 'Noto Serif SC', Georgia, serif;
+  --font-body:    'Noto Serif SC', 'Fraunces', Georgia, serif;
+  --font-mono:    'JetBrains Mono', 'Source Code Pro', Consolas, monospace;
+  --font-ui:      'JetBrains Mono', 'Helvetica Neue', sans-serif;
+
+  /* —— 间距 / 边线 —— */
+  --rule-h:      1px solid var(--ink);
+  --rule-h-soft: 1px solid var(--rule-soft);
+}
+
+/* ============================================================
+   Element Plus 覆盖 —— 把它从蓝色 Material 拉回档案美学
+   ============================================================ */
+
+.el-button {
+  border-radius: 0 !important;
+  font-family: var(--font-mono) !important;
+  letter-spacing: 0.08em;
+  font-weight: 500;
+}
+
+.el-button--primary {
+  --el-button-bg-color: var(--vermillion);
+  --el-button-border-color: var(--vermillion);
+  --el-button-hover-bg-color: var(--vermillion-deep);
+  --el-button-hover-border-color: var(--vermillion-deep);
+  --el-button-active-bg-color: var(--vermillion-deep);
+  text-transform: uppercase;
+}
+
+.el-button--default {
+  --el-button-bg-color: transparent;
+  --el-button-border-color: var(--ink);
+  --el-button-text-color: var(--ink);
+  --el-button-hover-bg-color: var(--ink);
+  --el-button-hover-text-color: var(--paper);
+  --el-button-hover-border-color: var(--ink);
+}
+
+.el-message {
+  border-radius: 0 !important;
+  border: 1px solid var(--ink) !important;
+  font-family: var(--font-mono) !important;
+  background: var(--paper) !important;
+}
+
+.el-message-box {
+  border-radius: 0 !important;
+  border: 1.5px solid var(--ink) !important;
+  background: var(--paper) !important;
+}
+.el-message-box__title {
+  font-family: var(--font-display) !important;
+  letter-spacing: 0.04em;
+}
+.el-message-box__message {
+  font-family: var(--font-body) !important;
+}
+
+.el-loading-mask {
+  background-color: rgba(245, 241, 232, 0.85) !important;
+}
